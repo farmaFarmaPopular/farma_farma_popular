@@ -1,0 +1,51 @@
+FARMA & FARMA POPULAR - ESTADO DO PROJETO
+Atualizado em 02/12/2026
+
+SITE EM CONSTRUÇÃO. Ainda não é a versão final: falta o dono definir
+domínio, telefone fixo e a revisão das ofertas.
+
+DOMÍNIO PROVISÓRIO: https://sandrinho-do-grau.netlify.app
+REPOSITÓRIO: https://github.com/dougllassillva27/farma_farma_popular (privado)
+
+ONDE ESTÁ CADA COISA
+- index.html: conteúdo, SEO e os links de WhatsApp
+- src/css/style.css: todo o visual (vermelho no "farma", azul-céu no "e farma")
+- src/js/script.js: ano do rodapé e fallback dos botões de WhatsApp
+- assets/img/promos/: as três artes de oferta em WebP e JPEG
+- assets/img/promos/Logo.jpeg: arte quadrada original, fonte do og e dos ícones
+- README.md: documentação técnica completa
+- DEPLOY-NETLIFY.md: como publicar e como atualizar
+
+DADOS CONFIRMADOS
+- WhatsApp: +55 48 8455-8413 (554884558413 no script.js e em todos os href)
+- Endereço: R. Hipólito Henrique Pfleger, 5271 - Serraria, São José - SC, 88160-580
+- Horários: segunda a sábado 08:00-23:00 | domingo e feriados 09:00-21:00
+- Mapa do Google no hero e link "Ver no Google Maps" no card de endereço
+- Ofertas com preço: R$ 49,90 (Melatonina Fini 60un), R$ 1,99 (Sabonete
+  Albany Antibac 85g) e R$ 16,99 (Apevitin BC Xarope 240ml)
+
+PENDÊNCIAS COM O CLIENTE
+1. Domínio definitivo. Quando chegar, trocar em 7 lugares: canonical, og:url,
+   og:image, og:image:secure_url, twitter:image, robots.txt e sitemap.xml.
+2. Telefone fixo. Não existe número oficial ainda. O bloco está comentado no
+   card de contato do index.html, pronto para reativar.
+3. Validade das ofertas. As artes não trazem data; confirmar prazo com o dono.
+4. Arte do sabonete Albany. O selo da arte diz "fórmula sem glicerina" e o
+   rodapé da mesma arte diz "com glicerina". Pedir a arte corrigida e alinhar
+   o texto do site com ela.
+5. Artes no novo formato. Os cards cortam cerca de 70% de uma arte em retrato
+   9:16. Pedir as novas artes em 1100x870 (proporção 1,26:1), WebP e JPEG.
+
+O QUE JÁ FOI AJUSTADO EM 02/12/2026
+- Link do telefone fixo removido: estava corrompido e o número ainda não existe.
+- Favicon rebaixado de um JPEG de 329 KB para favicon.ico de 9 KB e PNG de
+  2,6 KB. Apple-touch-icon de 225 KB para 57 KB.
+- JPEG de fallback das ofertas recomprimidos: 864 KB no total viraram 528 KB.
+- Arquivos sem uso removidos: logo.jpeg, logo-social-share-1x1.jpg e
+  logo-social-share.webp.
+- Promo 3 corrigida no HTML: 1024x1536 (era declarada como 900x1600).
+- Repositório git criado e documentação alinhada com o estado real.
+
+COMO VISUALIZAR
+Abra index.html no navegador, ou rode "python3 -m http.server 8080" na pasta
+para ver com os mesmos caminhos que a Netlify usa.

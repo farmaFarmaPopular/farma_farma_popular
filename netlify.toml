@@ -1,0 +1,60 @@
+# ============================================================
+#  Configuração do Netlify — site Farma & Farma
+# ============================================================
+#  Site 100% estático (HTML + CSS + JS), por isso NÃO existe
+#  etapa de build: o Netlify publica os arquivos desta pasta
+#  exatamente como estão. O publish = "." significa "publique
+#  a própria pasta raiz".
+# ============================================================
+
+[build]
+  publish = "."
+
+# O arquivo .zip desta pasta é só o pacote pronto para arrastar
+# no Netlify Drop. Se você subir a PASTA em vez do zip, o .zip
+# seria publicado sem motivo nenhum, então ele é ignorado aqui.
+[[headers]]
+  for = "/*.zip"
+  [headers.values]
+    Cache-Control = "public, max-age=0, must-revalidate"
+    X-Robots-Tag = "noindex"
+
+
+# ---------- Cabeçalhos de cache ----------
+# CSS, JS e imagens podem ficar guardados no navegador do
+# visitante por 1 hora. O tempo é curto de propósito: enquanto
+# o site ainda está em ajuste, uma alteração sua aparece
+# rapidinho para quem acessar.
+
+[[headers]]
+  for = "/src/*"
+  [headers.values]
+    Cache-Control = "public, max-age=3600"
+
+[[headers]]
+  for = "/assets/*"
+  [headers.values]
+    Cache-Control = "public, max-age=3600"
+
+# O HTML é sempre buscado do servidor de novo, para uma
+# correção de texto ou preço aparecer na hora para todos.
+
+[[headers]]
+  for = "/*.html"
+  [headers.values]
+    Cache-Control = "public, max-age=0, must-revalidate"
+
+[[headers]]
+  for = "/"
+  [headers.values]
+    Cache-Control = "public, max-age=0, must-revalidate"
+
+# ---------- Segurança básica ----------
+# Três proteções simples que não atrapalham nada o site.
+
+[[headers]]
+  for = "/*"
+  [headers.values]
+    X-Content-Type-Options = "nosniff"
+    X-Frame-Options = "SAMEORIGIN"
+    Referrer-Policy = "strict-origin-when-cross-origin"

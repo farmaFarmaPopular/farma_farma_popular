@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://sandrinho-do-grau.netlify.app/sitemap.xml

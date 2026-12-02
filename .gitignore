@@ -1,0 +1,15 @@
+# Lixo de sistema operacional
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Editores
+.vscode/
+.idea/
+*.swp
+
+# Pacotes gerados localmente (o site não tem dependências, mas evita acidente)
+node_modules/
+
+# Pacotes prontos para arrastar no Netlify Drop
+*.zip
