@@ -14,5 +14,4 @@
 .footer-legal{flex:1 1 100%;margin-top:2px;padding-top:11px;border-top:1px solid var(--line);font-size:10px;color:var(--muted);line-height:1.6}
 @media(max-width:420px){.header .zap-full{display:none}.header .zap-short{display:inline}}
 @media(max-width:380px){.button-light{margin-left:0;width:100%;justify-content:center}}
-.contact-card .contact-phone-fixed{display:flex;flex-wrap:wrap;align-items:baseline;gap:0 8px}
-.contact-card .phone-label{flex:none;font-size:10px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
+.contact-card .contact-phone+h3{margin-top:7px}
