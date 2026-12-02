@@ -33,7 +33,7 @@ PENDÊNCIAS COM O CLIENTE
 4. Arte do sabonete Albany. O selo da arte diz "fórmula sem glicerina" e o
    rodapé da mesma arte diz "com glicerina". Pedir a arte corrigida e alinhar
    o texto do site com ela.
-5. Artes no novo formato. Os cards cortam cerca de 70% de uma arte em retrato
+5. Artes no novo formato. Os cards perdem 55% da altura de uma arte em retrato
    9:16. Pedir as novas artes em 1100x870 (proporção 1,26:1), WebP e JPEG.
 
 O QUE JÁ FOI AJUSTADO EM 02/12/2026

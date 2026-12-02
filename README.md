@@ -22,7 +22,7 @@ O comportamento dinâmico se resume a três coisas: preencher o ano no rodapé, 
 - Metadados completos de compartilhamento: Open Graph, Twitter Card, canonical e imagem 1200x630.
 - Cabeçalhos de cache e segurança definidos no `netlify.toml` (HTML sempre revalidado, CSS/JS/assets com 1 hora, `nosniff`, `X-Frame-Options`, `Referrer-Policy`).
 - Layout responsivo por CSS Grid, com pontos de quebra em 900px e 700px.
-- Peso do primeiro carregamento na casa de 600 KB, com as três artes de oferta já incluídas.
+- Peso do primeiro carregamento medido: 459 KB, já com as três artes de oferta.
 
 ## Arquitetura
 
@@ -127,7 +127,7 @@ Fluxo manual, arrastando a pasta em `https://app.netlify.com/drop`, funciona, ma
 
 ## Pesos e limites de imagem
 
-Os cards de oferta têm caixa fixa de 364x290 pixels no desktop (três colunas dentro de 1132px) e 230 pixels de altura no mobile, com `object-fit: cover`. Arte em retrato 9:16 é cortada em cerca de 70%. O tamanho recomendado para novas artes é 1100x870 pixels (proporção 1,26:1), em WebP e JPEG.
+Os cards de oferta têm caixa fixa de 364x290 pixels no desktop (três colunas dentro de 1132px) e 350x230 no mobile, com `object-fit: cover`. Arte em retrato 9:16 perde 55% da altura nessa caixa, porque a imagem é escalada até preencher a largura e sobra muito acima e abaixo. O tamanho recomendado para novas artes é 1100x870 pixels (proporção 1,26:1), que encaixa quase exato, em WebP e JPEG.
 
 | Slot | Exibição | Arquivo recomendado |
 |---|---|---|
