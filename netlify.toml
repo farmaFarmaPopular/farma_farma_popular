@@ -25,6 +25,12 @@
 # visitante por 1 hora. O tempo é curto de propósito: enquanto
 # o site ainda está em ajuste, uma alteração sua aparece
 # rapidinho para quem acessar.
+#
+# ATENÇÃO: como esse cache existe também na borda da Netlify,
+# uma alteração no CSS pode levar até 1 hora para chegar a quem
+# já visitou o site. Por isso o index.html referencia
+# style.css?v=N e script.js?v=N: ao mudar CSS ou JS, suba o
+# número da versão no HTML (v=2 para v=3) para furar o cache.
 
 [[headers]]
   for = "/src/*"
