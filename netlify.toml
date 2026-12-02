@@ -1,5 +1,5 @@
 # ============================================================
-#  Configuração do Netlify — site Farma & Farma
+#  Configuração do Netlify - site Farma & Farma
 # ============================================================
 #  Site 100% estático (HTML + CSS + JS), por isso NÃO existe
 #  etapa de build: o Netlify publica os arquivos desta pasta
