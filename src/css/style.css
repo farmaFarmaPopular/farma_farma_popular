@@ -2,3 +2,15 @@
 
 .offer-link.js-whatsapp,.text-link.js-whatsapp{color:var(--whatsapp)}.offer-link.js-whatsapp:hover,.text-link.js-whatsapp:hover{color:var(--whatsapp-deep)}
 .contact-card .contact-link{display:inline-block;margin-top:4px;font-size:11px;font-weight:750;color:var(--green);text-decoration:none}.contact-card .contact-link:hover{color:var(--deep);text-decoration:underline}.contact-card .contact-phone{font-size:15px;font-weight:750;color:var(--ink);margin-bottom:6px}.contact-card .contact-phone a{color:inherit;text-decoration:none}.contact-card .contact-phone a:hover{color:var(--green)}.contact-card .contact-sub{font-size:12px;color:#405d50;margin-bottom:8px}.contact-card .contact-sub a{color:var(--green);text-decoration:none;font-weight:700}.hours-list{list-style:none;margin:0 0 10px;padding:0;display:grid;gap:6px}.hours-list li{display:flex;align-items:center;justify-content:space-between;gap:12px;font-size:12px;color:#405d50;padding:6px 10px;border-radius:10px;background:var(--mint)}.hours-list li b{font-weight:700;color:var(--ink)}.hours-list li span{font-variant-numeric:tabular-nums;font-weight:700;color:var(--deep)}
+
+/* --- botao de ligacao no header (fixo 48 2132-1362) --- */
+.header-actions{display:flex;align-items:center;gap:9px;margin-left:auto}
+.header-actions .button{height:38px;padding-top:0;padding-bottom:0}
+.button-call{background:#fff;color:var(--deep);border:1.5px solid var(--deep);box-shadow:none}
+.button-call:hover{background:var(--deep);color:#fff;border-color:var(--deep)}
+.call-icon{display:block;flex:none}
+@media(max-width:700px){.header-actions{gap:7px;margin-left:auto}.header-actions .button{height:36px;font-size:11px;padding-left:13px;padding-right:13px;gap:7px}.call-label{display:none}}
+.zap-short{display:none}
+.footer-legal{flex:1 1 100%;margin-top:2px;padding-top:11px;border-top:1px solid var(--line);font-size:10px;color:var(--muted);line-height:1.6}
+@media(max-width:420px){.header .zap-full{display:none}.header .zap-short{display:inline}}
+@media(max-width:380px){.button-light{margin-left:0;width:100%;justify-content:center}}

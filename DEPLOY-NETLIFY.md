@@ -4,7 +4,7 @@ Guia de publicação do site da Farma & Farma Popular.
 O site é 100% estático: nenhum build, nenhuma dependência.
 
 - Repositório: https://github.com/dougllassillva27/farma_farma_popular (privado)
-- Site no ar: https://sandrinho-do-grau.netlify.app
+- Site no ar: https://farma-farma-popular.netlify.app
 
 ---
 
@@ -71,9 +71,8 @@ Os arquivos Markdown e o `LEIA-ME.txt` não têm valor para o visitante. Ainda a
 
 ## Antes de trocar o site atual da farmácia
 
-- [ ] Confirmar o domínio definitivo com o dono.
+- [ ] Confirmar o domínio definitivo com o dono (hoje o site usa farma-farma-popular.netlify.app).
       Trocar em 7 pontos: `canonical`, `og:url`, `og:image`, `og:image:secure_url`, `twitter:image`, `robots.txt` e `sitemap.xml`.
-- [ ] Receber e cadastrar o telefone fixo (o bloco está comentado no `index.html`).
 - [ ] Confirmar a validade das três ofertas.
 - [ ] Trocar a arte do sabonete Albany: o selo diz "sem glicerina" e o rodapé diz "com glicerina".
 - [ ] Receber as artes novas em 1100x870 (proporção 1,26:1). As atuais são retrato 9:16 e o card corta cerca de 70% da imagem.

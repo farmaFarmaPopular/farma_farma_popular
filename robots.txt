@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://sandrinho-do-grau.netlify.app/sitemap.xml
+Sitemap: https://farma-farma-popular.netlify.app/sitemap.xml

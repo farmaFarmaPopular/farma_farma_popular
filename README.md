@@ -4,10 +4,11 @@ Site institucional de página única para a farmácia Farma & Farma Popular, uni
 
 ## Descrição curta
 
-Página estática, sem build e sem framework, que apresenta a farmácia, lista três ofertas em destaque e encaminha todo pedido para o WhatsApp da loja. Publicada na Netlify. O site está em construção: falta o domínio definitivo, o telefone fixo e a revisão das ofertas.
+Página estática, sem build e sem framework, que apresenta a farmácia, lista três ofertas em destaque e encaminha todo pedido para o WhatsApp da loja. Publicada na Netlify. O site está em construção: falta o domínio definitivo e a revisão das ofertas.
 
-- Acesso provisório: https://sandrinho-do-grau.netlify.app
+- Acesso provisório: https://farma-farma-popular.netlify.app
 - Repositório: https://github.com/dougllassillva27/farma_farma_popular (privado)
+- Dados legais no rodapé: CNPJ 04.801.546/0001-00 e farmacêutico responsável Márcio Cesar Santiago, CRF 6595
 
 ## Visão geral técnica
 
@@ -22,6 +23,7 @@ O comportamento dinâmico se resume a três coisas: preencher o ano no rodapé, 
 - Metadados completos de compartilhamento: Open Graph, Twitter Card, canonical e imagem 1200x630.
 - Cabeçalhos de cache e segurança definidos no `netlify.toml` (HTML sempre revalidado, CSS/JS/assets com 1 hora, `nosniff`, `X-Frame-Options`, `Referrer-Policy`).
 - Layout responsivo por CSS Grid, com pontos de quebra em 900px e 700px.
+- Duas vias de contato no cabeçalho: `tel:` para o telefone fixo, que abre o discador do celular, e `wa.me` para o WhatsApp.
 - Peso do primeiro carregamento medido: 459 KB, já com as três artes de oferta.
 
 ## Arquitetura
@@ -153,7 +155,6 @@ Site sem formulário, sem cookie e sem dado de usuário. As proteções existent
 | Pendência | Depende de |
 |---|---|
 | Domínio definitivo | Cliente. Ao trocar, atualizar 7 pontos: `canonical`, `og:url`, `og:image`, `og:image:secure_url`, `twitter:image`, `robots.txt` e `sitemap.xml` |
-| Telefone fixo | Cliente. O bloco está comentado no `index.html`, no card de contato |
 | Validade das ofertas | Cliente. As artes atuais não trazem data de validade |
 | Arte do sabonete Albany | Cliente. O selo da arte diz "fórmula sem glicerina" e o rodapé da arte diz "com glicerina" |
 | Revisão das artes no novo formato | Cliente. As três artes atuais são retrato 9:16 e perdem enquadramento no card |
