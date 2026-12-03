@@ -8,8 +8,11 @@
   var base = cfg.SUPABASE_URL.replace(/\/+$/, "");
   var tabela = cfg.TABELA || "ofertas";
   var bucket = cfg.BUCKET || "ofertas";
-  var campos = "slot,titulo,preco_cent,descricao,imagem_path,imagem_alt,imagem_foco,ativo";
-  var url = base + "/rest/v1/" + tabela + "?select=" + campos + "&order=slot.asc";
+  var camposBase = "slot,titulo,preco_cent,descricao,imagem_path,imagem_alt,ativo";
+  var camposFoco = camposBase + ",imagem_foco";
+  var url = function (campos) {
+    return base + "/rest/v1/" + tabela + "?select=" + campos + "&order=slot.asc";
+  };
 
   var moeda = new Intl.NumberFormat("pt-BR", { style: "currency", currency: "BRL" });
 
@@ -55,13 +58,18 @@
     }
   }
 
-  fetch(url, {
-    headers: { apikey: cfg.SUPABASE_KEY, Accept: "application/json" }
-  })
-    .then(function (r) {
-      if (!r.ok) throw new Error("HTTP " + r.status);
-      return r.json();
-    })
+  function buscar(campos) {
+    return fetch(url(campos), {
+      headers: { apikey: cfg.SUPABASE_KEY, Accept: "application/json" }
+    }).then(function (r) {
+      if (r.ok) return r.json();
+      // coluna de enquadramento ainda não existe (migração pendente): tenta sem ela
+      if (campos === camposFoco) return buscar(camposBase);
+      throw new Error("HTTP " + r.status);
+    });
+  }
+
+  buscar(camposFoco)
     .then(function (linhas) {
       if (!Array.isArray(linhas)) return;
 

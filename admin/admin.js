@@ -21,6 +21,7 @@
   var editando = null;      // linha em edição (objeto atual)
   var novaFoto = null;      // Blob webp pronto para subir
   var focoAtual = 50;       // 25 = topo, 50 = centro, 75 = base
+  var temColunaFoco = false; // vira true quando a coluna imagem_foco existe no banco
   var fotoRemovida = false;
   var ociosoTimer = null;
 
@@ -117,6 +118,16 @@
     $("btn-backup").hidden = false;
   }
 
+  function mostrarControleFoco() {
+    var grupo = document.querySelector(".foco");
+    var rotulo = grupo && grupo.previousElementSibling;
+    var ajuda = grupo && grupo.nextElementSibling;
+    if (!grupo) return;
+    grupo.hidden = !temColunaFoco;
+    if (rotulo) rotulo.hidden = !temColunaFoco;
+    if (ajuda) ajuda.hidden = !temColunaFoco;
+  }
+
   function renderLista() {
     var grade = $("lista-ofertas");
     grade.innerHTML = "";
@@ -155,20 +166,35 @@
 
   function carregarOfertas() {
     if (!temNuvem) {
+      temColunaFoco = true;
       ofertas = ofertasDemo();
       renderLista();
       $("status-conexao").textContent = "Modo demonstração (nada é salvo no servidor)";
       return Promise.resolve();
     }
 
-    return cliente
-      .from(TABELA)
-      .select("slot,titulo,preco_cent,descricao,imagem_path,imagem_alt,ativo,atualizado_em")
-      .order("slot", { ascending: true })
-      .then(function (r) {
+    var camposBase = "slot,titulo,preco_cent,descricao,imagem_path,imagem_alt,ativo,atualizado_em";
+
+    function consultar(comFoco) {
+      return cliente
+        .from(TABELA)
+        .select(camposBase + (comFoco ? ",imagem_foco" : ""))
+        .order("slot", { ascending: true });
+    }
+
+    return consultar(true).then(function (r) {
+      // Banco ainda sem a coluna de enquadramento: segue sem ela, sem quebrar o painel.
+      if (r.error && /imagem_foco/.test(r.error.message || "")) {
+        temColunaFoco = false;
+        return consultar(false);
+      }
+      temColunaFoco = !r.error;
+      return r;
+    }).then(function (r) {
         if (r.error) throw new Error(r.error.message);
         ofertas = r.data || [];
         renderLista();
+        mostrarControleFoco();
         $("status-conexao").textContent = "Conectado";
       })
       .catch(function (e) {
@@ -427,9 +453,9 @@
       titulo: titulo,
       preco_cent: cent,
       descricao: descricao,
-      imagem_alt: $("f-alt").value.trim() || null,
-      imagem_foco: focoAtual
+      imagem_alt: $("f-alt").value.trim() || null
     };
+    if (temColunaFoco) dados.imagem_foco = focoAtual;
   }
 
   function salvar(ev) {
@@ -452,7 +478,7 @@
     o.preco_cent = dados.preco_cent;
     o.descricao = dados.descricao;
     o.imagem_alt = dados.imagem_alt;
-    o.imagem_foco = dados.imagem_foco;
+    if (typeof dados.imagem_foco === "number") o.imagem_foco = dados.imagem_foco;
     if (novaFoto) {
       var leitor = new FileReader();
       leitor.onload = function () { o.imagem_path = leitor.result; finalizarDemo(); };
