@@ -2,4 +2,4 @@ User-agent: *
 Allow: /
 Disallow: /admin
 
-Sitemap: https://farma-farma-popular.netlify.app/sitemap.xml
+Sitemap: https://farma48.com.br/sitemap.xml

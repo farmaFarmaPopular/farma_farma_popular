@@ -1,11 +1,12 @@
 FARMA & FARMA POPULAR - ESTADO DO PROJETO
-Atualizado em 02/12/2026
+Atualizado em 03/12/2026
 
-SITE EM CONSTRUÇÃO. Ainda não é a versão final: falta o dono definir o
-domínio e revisar as ofertas.
+SITE NO AR NO DOMÍNIO DEFINITIVO: https://farma48.com.br
+(HTTPS com Let's Encrypt, www redirecionando para o apex, e-mail Titan intacto)
+Ainda em construção no conteúdo: falta o dono revisar as ofertas.
 
-DOMÍNIO PROVISÓRIO: https://farma-farma-popular.netlify.app
-REPOSITÓRIO: https://github.com/dougllassillva27/farma_farma_popular (privado)
+REPOSITÓRIO: https://github.com/farmaFarmaPopular/farma_farma_popular (publico)
+SITE NA NETLIFY: farma-farma-popular.netlify.app (conta do cliente)
 
 ONDE ESTÁ CADA COISA
 - index.html: conteúdo, SEO e os links de WhatsApp
@@ -27,20 +28,19 @@ DADOS CONFIRMADOS
   Albany Antibac 85g) e R$ 16,99 (Apevitin BC Xarope 240ml)
 
 PENDÊNCIAS COM O CLIENTE
-1. Domínio definitivo. Hoje o site usa farma-farma-popular.netlify.app. Quando o
-   domínio do cliente chegar, trocar em 7 lugares: canonical, og:url, og:image,
-   og:image:secure_url, twitter:image, robots.txt e sitemap.xml.
-2. Validade das ofertas. As artes não trazem data; confirmar prazo com o dono.
-3. Arte do sabonete Albany. O selo da arte diz "fórmula sem glicerina" e o
+1. Validade das ofertas. As artes não trazem data; confirmar prazo com o dono.
+2. Arte do sabonete Albany. O selo da arte diz "fórmula sem glicerina" e o
    rodapé da mesma arte diz "com glicerina". Pedir a arte corrigida e alinhar
    o texto do site com ela.
-4. Artes no novo formato. Os cards perdem 55% da altura de uma arte em retrato
+3. Artes no novo formato. Os cards perdem 55% da altura de uma arte em retrato
    9:16. Pedir as novas artes em 1100x870 (proporção 1,26:1), WebP e JPEG.
 
 O QUE JÁ FOI AJUSTADO EM 02/12/2026
-- Domínio atualizado de sandrinho-do-grau.netlify.app para
-  farma-farma-popular.netlify.app em todos os pontos (canonical, og, twitter,
-  robots.txt e sitemap.xml). Repositório vinculado ao site na Netlify.
+- Domínio definitivo farma48.com.br apontado na Hostgator sem mexer nos
+  nameservers: A do apex para 75.2.60.5, CNAME www para o site da Netlify e
+  CNAME mail repontado para o Titan (senão o e-mail seguia o apex).
+- Canonical, og, twitter, robots.txt e sitemap.xml agora apontam para
+  https://farma48.com.br. Repositório transferido para a conta do cliente.
 - Telefone fixo (48) 2132-1362 cadastrado: botão "Ligar" no header, ao lado do
   WhatsApp, abrindo o discador do celular, e link tel: no card de contato.
   No celular o botão do WhatsApp encurta para "WhatsApp" para caber em 320px.

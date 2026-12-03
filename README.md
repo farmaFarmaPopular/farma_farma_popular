@@ -4,10 +4,10 @@ Site institucional de página única para a farmácia Farma & Farma Popular, uni
 
 ## Descrição curta
 
-Página estática, sem build e sem framework, que apresenta a farmácia, lista três ofertas em destaque e encaminha todo pedido para o WhatsApp da loja. Publicada na Netlify. O site está em construção: falta o domínio definitivo e a revisão das ofertas.
+Página estática, sem build e sem framework, que apresenta a farmácia, lista três ofertas em destaque e encaminha todo pedido para o WhatsApp da loja. Publicada na Netlify. O site está no domínio definitivo e em construção no conteúdo: falta a revisão das ofertas com o dono.
 
-- Acesso provisório: https://farma-farma-popular.netlify.app
-- Repositório: https://github.com/dougllassillva27/farma_farma_popular (privado)
+- Site: https://farma48.com.br (DNS na Hostgator, hospedagem na Netlify)
+- Repositório: https://github.com/farmaFarmaPopular/farma_farma_popular (público)
 - Dados legais no rodapé: CNPJ 04.801.546/0001-00 e farmacêutico responsável Márcio Cesar Santiago, CRF 6595
 
 ## Visão geral técnica
