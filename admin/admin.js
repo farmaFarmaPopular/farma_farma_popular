@@ -176,6 +176,46 @@
 
   /* ---------------- prévia ---------------- */
 
+  var cssDoSite = null;   // texto do style.css do site, buscado uma vez
+  var sombra = null;      // shadow root da prévia
+
+  function carregarCssDoSite() {
+    if (cssDoSite !== null) return Promise.resolve(cssDoSite);
+    return fetch("/src/css/style.css")
+      .then(function (r) { return r.ok ? r.text() : ""; })
+      .then(function (txt) {
+        // :root não existe dentro de shadow root: os tokens vão para :host
+        cssDoSite = txt.replace(/:root/g, ":host");
+        var estilo = sombra && sombra.getElementById("css-site");
+        if (estilo) { estilo.textContent = cssDoSite; atualizarPrevia(); }
+        return cssDoSite;
+      })
+      .catch(function () { cssDoSite = ""; return ""; });
+  }
+
+  function montarSombra() {
+    if (sombra) return sombra;
+    var host = $("previa-host");
+    sombra = host.attachShadow({ mode: "open" });
+
+    var cssSite = document.createElement("style");
+    cssSite.id = "css-site";
+    cssSite.textContent = cssDoSite || "";
+    sombra.appendChild(cssSite);
+
+    var ajustes = document.createElement("style");
+    ajustes.textContent =
+      ":host{display:block;font-family:Inter,ui-sans-serif,system-ui,-apple-system,'Segoe UI',sans-serif}" +
+      ".offer-card{width:364px;max-width:100%;margin:0 auto}" +
+      ".offer-image{height:290px}";
+    sombra.appendChild(ajustes);
+
+    var alvo = document.createElement("div");
+    alvo.id = "conteudo-previa";
+    sombra.appendChild(alvo);
+    return sombra;
+  }
+
   function atualizarPrevia() {
     var slot = editando ? editando.slot : 1;
     var titulo = $("f-titulo").value.trim() || "Título da oferta";
@@ -188,13 +228,8 @@
       ? '<img src="' + esc(foto) + '" alt="">'
       : '<div style="height:100%;display:grid;place-items:center;color:#9db4c0;font-size:12px">sem foto</div>';
 
-    var doc =
-      '<!doctype html><html lang="pt-BR"><head><meta charset="utf-8">' +
-      '<meta name="robots" content="noindex">' +
-      '<link rel="stylesheet" href="/src/css/style.css">' +
-      '<style>html,body{margin:0}body{padding:16px;background:#fff}' +
-      '.offer-card{width:364px;max-width:100%;margin:0 auto}' +
-      '.offer-image{height:290px}</style></head><body>' +
+    var alvo = montarSombra().getElementById("conteudo-previa");
+    alvo.innerHTML =
       '<article class="offer-card" data-slot="' + slot + '">' +
         '<div class="offer-image image-one"><picture>' + img + '</picture><b>0' + slot + '</b></div>' +
         '<div class="offer-copy">' +
@@ -204,9 +239,7 @@
           '<p class="offer-desc">' + esc(texto) + '</p>' +
           '<span class="offer-link">Consultar pelo WhatsApp ↗</span>' +
         '</div>' +
-      '</article></body></html>';
-
-    $("previa-frame").srcdoc = doc;
+      '</article>';
   }
 
   /* ---------------- edição ---------------- */
@@ -233,6 +266,7 @@
   }
 
   function abrirEdicao(slot) {
+    carregarCssDoSite();
     var o = ofertas.filter(function (x) { return x.slot === slot; })[0];
     if (!o) return;
 
