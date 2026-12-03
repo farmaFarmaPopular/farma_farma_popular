@@ -75,8 +75,8 @@ SUPABASE (projeto de teste, ja ligado)
 - Chave do banco NAO fica no repositorio. Nunca commitar.
 
 USUARIOS DO PAINEL (criados e autorizados em public.admins)
-- dougllassillva27@gmail.com
-- sandro_ezequiel@hotmail.com
+- Os dois e-mails cadastrados no Authentication do projeto (ver no dashboard;
+  ficam fora do repositorio de proposito)
 Ambos entraram com senha temporaria e devem troca-la no botao "Trocar senha"
 do proprio painel.
 
