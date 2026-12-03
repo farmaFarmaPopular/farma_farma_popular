@@ -44,7 +44,7 @@
 # já tem efeito no próximo carregamento da página.
 
 [[headers]]
-  for = "/src/js/config.js"
+  for = "/config.js"
   [headers.values]
     Cache-Control = "no-store, must-revalidate"
 

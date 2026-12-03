@@ -1,4 +1,6 @@
 /* Configuração pública do Supabase.
+   Fica na RAIZ do site de propósito: dentro de /src/ ele herdaria o cache de
+   1 hora e uma chave editada demoraria a valer.
    Usada pelo site (leitura das ofertas) e pelo painel /admin (login e escrita).
    A chave aqui é a PUBLICÁVEL (anon / sb_publishable_). Ela é pública de propósito:
    quem decide o que ela pode fazer é a RLS no banco.
