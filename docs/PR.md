@@ -150,6 +150,8 @@ inexistente.
 - **RLS esconde a linha, não apenas o conteúdo.** A policy pública devolve só `ativo = true`, então a posição oculta não vem na resposta e o site não sabia que ela existia: o card do HTML continuava visível. Correção: o script esconde todo card cuja posição não voltou na resposta (com guarda para resposta vazia).
 - **Conexão direta do banco é só IPv6.** De VPS sem IPv6, usar o pooler `aws-1-us-west-2.pooler.supabase.com:5432` com usuário `postgres.<ref>`.
 
+- **Apagar foto exige policy de SELECT no bucket.** A Storage API consulta o objeto antes de remover; sem policy de `select` para `authenticated`, o delete responde `Access denied` e a foto antiga fica órfã no bucket. Além disso, `delete from storage.objects` direto no SQL é bloqueado pelo trigger `storage.protect_delete`: remoção tem que ser pela Storage API.
+- **Usuário criado direto em `auth.users` precisa dos campos de token como string vazia** (`confirmation_token`, `recovery_token`, `email_change_token_new`, `email_change` e afins). Com eles nulos, o login responde `500 Database error querying schema`. `auth.identities.email` é coluna gerada e não aceita valor no insert.
 ## 13. Plano de implementação
 
 | Fase | Entrega | Depende do Supabase |
