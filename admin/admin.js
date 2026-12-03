@@ -104,6 +104,7 @@
     $("view-login").hidden = false;
     $("view-lista").hidden = true;
     $("btn-sair").hidden = true;
+    $("btn-senha").hidden = true;
     $("btn-backup").hidden = true;
     $("login-senha").value = "";
   }
@@ -112,6 +113,7 @@
     $("view-login").hidden = true;
     $("view-lista").hidden = false;
     $("btn-sair").hidden = false;
+    $("btn-senha").hidden = false;
     $("btn-backup").hidden = false;
   }
 
@@ -589,6 +591,53 @@
       });
   }
 
+  function abrirTrocaSenha() {
+    $("s-nova").value = "";
+    $("s-confirma").value = "";
+    $("senha-status").textContent = "";
+    $("senha-status").className = "status";
+    $("dlg-senha").showModal();
+  }
+
+  function trocarSenha(ev) {
+    if (ev) ev.preventDefault();
+    var nova = $("s-nova").value;
+    var confirma = $("s-confirma").value;
+    var aviso = $("senha-status");
+
+    aviso.className = "status";
+    if (nova.length < 10) {
+      aviso.textContent = "A senha precisa ter pelo menos 10 caracteres.";
+      aviso.className = "status erro-texto";
+      return;
+    }
+    if (nova !== confirma) {
+      aviso.textContent = "As duas senhas não são iguais.";
+      aviso.className = "status erro-texto";
+      return;
+    }
+    if (!temNuvem) {
+      aviso.textContent = "Sem Supabase configurado não há senha para trocar.";
+      aviso.className = "status erro-texto";
+      return;
+    }
+
+    var botao = $("btn-salvar-senha");
+    botao.disabled = true;
+    aviso.textContent = "Salvando...";
+
+    cliente.auth.updateUser({ password: nova }).then(function (r) {
+      botao.disabled = false;
+      if (r.error) {
+        aviso.textContent = "Falhou: " + r.error.message;
+        aviso.className = "status erro-texto";
+        return;
+      }
+      aviso.textContent = "Senha alterada.";
+      setTimeout(function () { $("dlg-senha").close(); }, 900);
+    });
+  }
+
   function sair() {
     if (!temNuvem) { mostrarLogin(); return; }
     cliente.auth.signOut().then(function () { mostrarLogin(); });
@@ -643,6 +692,10 @@
 
     // edição
     $("btn-sair").addEventListener("click", sair);
+    $("btn-senha").addEventListener("click", abrirTrocaSenha);
+    $("btn-fechar-senha").addEventListener("click", function () { $("dlg-senha").close(); });
+    $("btn-cancelar-senha").addEventListener("click", function () { $("dlg-senha").close(); });
+    $("form-senha").addEventListener("submit", trocarSenha);
     $("btn-backup").addEventListener("click", baixarBackup);
     $("btn-fechar").addEventListener("click", function () { $("dlg-editar").close(); });
     $("btn-cancelar").addEventListener("click", function () {

@@ -16,6 +16,7 @@
       <span>Painel de ofertas</span>
     </a>
     <div class="topbar-acoes">
+      <button type="button" id="btn-senha" class="btn btn-fantasma" hidden>Trocar senha</button>
       <button type="button" id="btn-backup" class="btn btn-fantasma" hidden>Baixar backup</button>
       <button type="button" id="btn-sair" class="btn btn-fantasma" hidden>Sair</button>
     </div>
@@ -113,6 +114,32 @@
           <div class="botoes">
             <button type="button" class="btn btn-fantasma" id="btn-cancelar">Cancelar</button>
             <button type="submit" class="btn btn-primario" id="btn-salvar">Salvar oferta</button>
+          </div>
+        </footer>
+      </form>
+    </dialog>
+
+    <!-- ---------- TROCA DE SENHA ---------- -->
+    <dialog id="dlg-senha" class="dlg dlg-pequeno">
+      <form id="form-senha" novalidate>
+        <header class="dlg-topo">
+          <h2>Trocar senha</h2>
+          <button type="button" class="btn btn-icone" id="btn-fechar-senha" aria-label="Fechar">✕</button>
+        </header>
+        <div class="dlg-corpo-senha">
+          <label for="s-nova">Nova senha</label>
+          <input id="s-nova" type="password" autocomplete="new-password" required>
+          <span class="ajuda">Mínimo de 10 caracteres.</span>
+
+          <label for="s-confirma">Repita a nova senha</label>
+          <input id="s-confirma" type="password" autocomplete="new-password" required>
+
+          <p id="senha-status" class="status" aria-live="polite"></p>
+        </div>
+        <footer class="dlg-rodape">
+          <div class="botoes">
+            <button type="button" class="btn btn-fantasma" id="btn-cancelar-senha">Cancelar</button>
+            <button type="submit" class="btn btn-primario" id="btn-salvar-senha">Salvar senha</button>
           </div>
         </footer>
       </form>

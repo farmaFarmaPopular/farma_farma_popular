@@ -208,6 +208,9 @@ textarea { resize: vertical; }
   background: var(--branco);
 }
 .dlg::backdrop { background: #102028b3; }
+.dlg-pequeno { width: min(460px, calc(100vw - 32px)); }
+.dlg-corpo-senha { padding: 22px; }
+.dlg-corpo-senha .btn-primario { margin-top: 4px; }
 
 .dlg form { display: flex; flex-direction: column; max-height: inherit; }
 
