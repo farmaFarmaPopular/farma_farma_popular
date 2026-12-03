@@ -22,7 +22,10 @@
    aparece completa. Fotos novas enviadas pelo painel já saem 1,26:1 e
    ficam naturalmente baixinhas. */
 @media(max-width:700px){
-  .offer-image{height:auto}
-  .offer-image picture{height:auto}
-  .offer-image img{height:auto;object-fit:contain;object-position:center}
+  /* aspect-ratio reserva a altura antes da imagem carregar: sem isso, o
+     lazy load abaixo da dobra deixa o card com altura zero e a pagina pula.
+     A proporcao e a que o painel gera no upload (1100x876). */
+  .offer-image{height:auto;aspect-ratio:1100/876}
+  .offer-image picture{height:100%}
+  .offer-image img{height:100%;object-fit:cover;object-position:center}
 }
