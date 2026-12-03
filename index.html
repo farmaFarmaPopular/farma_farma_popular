@@ -34,7 +34,7 @@
   <link rel="icon" href="/favicon.ico" sizes="32x32">
   <link rel="icon" type="image/png" href="/assets/img/favicon-32.png" sizes="32x32">
   <link rel="apple-touch-icon" href="/apple-touch-icon.png" sizes="180x180">
-  <link rel="stylesheet" href="src/css/style.css?v=6">
+  <link rel="stylesheet" href="src/css/style.css?v=7">
   <!-- Dados estruturados: o que o Google e os motores de IA leem sem interpretar o HTML -->
   <script type="application/ld+json">
   {
@@ -52,6 +52,7 @@
         "telephone": "+55-48-2132-1362",
         "taxID": "04.801.546/0001-00",
         "currenciesAccepted": "BRL",
+        "paymentAccepted": "Dinheiro, Cartão de crédito, Cartão de débito, Pix",
         "priceRange": "R$",
         "address": {
           "@type": "PostalAddress",
@@ -101,6 +102,47 @@
         "name": "Farma & Farma Popular",
         "inLanguage": "pt-BR",
         "publisher": { "@id": "https://farma48.com.br/#farmacia" }
+      },
+      {
+        "@type": "FAQPage",
+        "@id": "https://farma48.com.br/#duvidas",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "Vocês fazem entrega?",
+            "acceptedAnswer": { "@type": "Answer", "text": "Sim, a farmácia faz entrega. A área atendida, o prazo e as condições são confirmados pela equipe no WhatsApp, junto com o pedido." }
+          },
+          {
+            "@type": "Question",
+            "name": "A farmácia participa do programa Farmácia Popular?",
+            "acceptedAnswer": { "@type": "Answer", "text": "Sim. A unidade participa do programa Farmácia Popular do governo federal. Leve um documento com foto, o CPF e a receita, que a equipe confere a cobertura e o valor de cada medicamento." }
+          },
+          {
+            "@type": "Question",
+            "name": "Tem estacionamento?",
+            "acceptedAnswer": { "@type": "Answer", "text": "Sim, há estacionamento na frente da loja." }
+          },
+          {
+            "@type": "Question",
+            "name": "Quais são as formas de pagamento?",
+            "acceptedAnswer": { "@type": "Answer", "text": "Cartão de crédito e débito, dinheiro e Pix." }
+          },
+          {
+            "@type": "Question",
+            "name": "Qual é o horário de funcionamento?",
+            "acceptedAnswer": { "@type": "Answer", "text": "De segunda a sábado, das 8h às 23h. Aos domingos e feriados, das 9h às 21h." }
+          },
+          {
+            "@type": "Question",
+            "name": "Como faço um pedido?",
+            "acceptedAnswer": { "@type": "Answer", "text": "Pelo WhatsApp (48) 8455-8413 ou pelo telefone fixo (48) 2132-1362. A equipe confirma disponibilidade, preço e a forma de retirada ou entrega antes de fechar o pedido." }
+          },
+          {
+            "@type": "Question",
+            "name": "Tem farmacêutico responsável?",
+            "acceptedAnswer": { "@type": "Answer", "text": "Sim. O farmacêutico responsável é Márcio Cesar Santiago, CRF 6595, e a equipe orienta sobre uso e conservação dos medicamentos no balcão." }
+          }
+        ]
       }
     ]
   }
@@ -114,7 +156,7 @@
       <img class="brand-logo" src="assets/img/logo.webp" alt="Farma e Farma" width="800" height="247">
     </a>
     <nav aria-label="Menu principal">
-      <a href="#inicio">Início</a><a href="#ofertas">Ofertas</a><a href="#servicos">Serviços</a><a href="#contato">Contato</a>
+      <a href="#inicio">Início</a><a href="#ofertas">Ofertas</a><a href="#servicos">Serviços</a><a href="#duvidas">Dúvidas</a><a href="#contato">Contato</a>
     </nav>
     <div class="header-actions">
       <a class="button button-small button-call" href="tel:+554821321362" aria-label="Ligar para (48) 2132-1362"><svg class="call-icon" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.5 2.1L8.1 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2z"/></svg><span class="call-label">Ligar</span></a>
@@ -156,6 +198,19 @@
     </section>
 
     <section class="service-band" id="servicos"><div class="service-symbol">✚</div><div><span class="eyebrow">PRECISA DE AJUDA?</span><h2>Fale com nossa equipe.</h2><p>Consulte disponibilidade, orientações de retirada e as condições de entrega para sua região.</p></div><a class="button button-light js-whatsapp" href="https://wa.me/554884558413?text=Ol%C3%A1%21%20Vim%20pelo%20site%20e%20gostaria%20de%20informa%C3%A7%C3%B5es%2C%20por%20favor." target="_blank" rel="noopener noreferrer">Chamar no WhatsApp ↗</a></section>
+
+    <section class="section faq" id="duvidas">
+      <div class="section-heading"><div><span class="eyebrow">DÚVIDAS FREQUENTES</span><h2>O que perguntam para a gente</h2><p>Entrega, Farmácia Popular, estacionamento e formas de pagamento.</p></div><a class="text-link js-whatsapp" href="https://wa.me/554884558413?text=Ol%C3%A1%21%20Vim%20pelo%20site%20e%20gostaria%20de%20informa%C3%A7%C3%B5es%2C%20por%20favor." target="_blank" rel="noopener noreferrer">Perguntar no WhatsApp ↗</a></div>
+      <div class="faq-lista">
+        <details class="faq-item"><summary>Vocês fazem entrega?<span class="faq-sinal" aria-hidden="true"></span></summary><p>Sim, a farmácia faz entrega. A área atendida, o prazo e as condições são confirmados pela equipe no WhatsApp, junto com o pedido.</p></details>
+        <details class="faq-item"><summary>A farmácia participa do programa Farmácia Popular?<span class="faq-sinal" aria-hidden="true"></span></summary><p>Sim. A unidade participa do programa Farmácia Popular do governo federal. Leve um documento com foto, o CPF e a receita, que a equipe confere a cobertura e o valor de cada medicamento.</p></details>
+        <details class="faq-item"><summary>Tem estacionamento?<span class="faq-sinal" aria-hidden="true"></span></summary><p>Sim, há estacionamento na frente da loja.</p></details>
+        <details class="faq-item"><summary>Quais são as formas de pagamento?<span class="faq-sinal" aria-hidden="true"></span></summary><p>Cartão de crédito e débito, dinheiro e Pix.</p></details>
+        <details class="faq-item"><summary>Qual é o horário de funcionamento?<span class="faq-sinal" aria-hidden="true"></span></summary><p>De segunda a sábado, das 8h às 23h. Aos domingos e feriados, das 9h às 21h.</p></details>
+        <details class="faq-item"><summary>Como faço um pedido?<span class="faq-sinal" aria-hidden="true"></span></summary><p>Pelo WhatsApp (48) 8455-8413 ou pelo telefone fixo (48) 2132-1362. A equipe confirma disponibilidade, preço e a forma de retirada ou entrega antes de fechar o pedido.</p></details>
+        <details class="faq-item"><summary>Tem farmacêutico responsável?<span class="faq-sinal" aria-hidden="true"></span></summary><p>Sim. O farmacêutico responsável é Márcio Cesar Santiago, CRF 6595, e a equipe orienta sobre uso e conservação dos medicamentos no balcão.</p></details>
+      </div>
+    </section>
 
     <section class="section contact" id="contato"><div class="section-heading"><div><span class="eyebrow">FALE CONOSCO</span><h2>Estamos por perto.</h2><p>Confira os dados oficiais da unidade e fale com a equipe.</p></div></div>
       <div class="contact-grid">
