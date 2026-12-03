@@ -10,8 +10,8 @@
    em modo demonstração (não salva nada). */
 
 window.FARMA_CONFIG = {
-  SUPABASE_URL: "https://wgabosgypwmnffbvrdjw.supabase.co",
-  SUPABASE_KEY: "sb_publishable_1rSBIpscpGq1kBCUdhc3jg_qFJO-HZI",
+  SUPABASE_URL: "https://zjtmllsdipamgnugvjpt.supabase.co",
+  SUPABASE_KEY: "sb_publishable_-woRsG6OKyGEb5Jq0bV1nw_P3bBw9lx",
   TABELA: "ofertas",
   BUCKET: "ofertas"
 };
