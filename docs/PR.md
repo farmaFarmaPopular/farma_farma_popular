@@ -147,6 +147,9 @@ inexistente.
 - **Erro de CSP no console do `/admin` é esperado e é da Netlify.** O HUD da plataforma (`hud?variant=public`) cria um iframe `id="nl-badge-frame"` com `srcdoc` e tenta rodar script inline; o CSP bloqueia. Consequência: o selo do HUD não aparece no painel. Não liberar `unsafe-inline` para "resolver" isso.
 - **Cache do CSS:** `/src/*` tem `max-age=3600` na borda. Alteração de CSS só chega ao navegador de quem já visitou se o `?v=` no `index.html` subir junto.
 
+- **RLS esconde a linha, não apenas o conteúdo.** A policy pública devolve só `ativo = true`, então a posição oculta não vem na resposta e o site não sabia que ela existia: o card do HTML continuava visível. Correção: o script esconde todo card cuja posição não voltou na resposta (com guarda para resposta vazia).
+- **Conexão direta do banco é só IPv6.** De VPS sem IPv6, usar o pooler `aws-1-us-west-2.pooler.supabase.com:5432` com usuário `postgres.<ref>`.
+
 ## 13. Plano de implementação
 
 | Fase | Entrega | Depende do Supabase |
@@ -156,5 +159,5 @@ inexistente.
 | 3 | `/admin` completo com login, edição, canvas e preview, mais modo demonstração | não (demo) |
 | 4 | Headers de segurança e `noindex` no `netlify.toml`, `robots.txt` | não |
 | 5 | Documentação: README, LEIA-ME, passo a passo de configuração | não |
-| 6 | Criar projeto, colar SQL, criar usuários, preencher `config.js`, rodar `testar-rls.mjs` | sim |
+| 6 | Projeto criado, SQL aplicado, `config.js` preenchido. Falta o usuário de acesso | sim (feito) |
 | 7 | Validar no site publicado e liberar acesso para o Sandro e a loja | sim |

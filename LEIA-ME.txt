@@ -64,14 +64,22 @@ PAINEL DE OFERTAS (/admin)
 - Enquanto src/js/config.js estiver vazio, o painel roda em modo demonstracao
   (grava no localStorage) e nao salva no servidor.
 
-FALTA FAZER (depende do Supabase, conta do Douglas)
-1. Liberar vaga: projeto Free permite 2 ativos, e projeto pausado nao conta.
-2. Criar o projeto e rodar supabase/schema.sql no SQL Editor.
-3. Criar os usuarios em Authentication > Users e inserir o UUID em
-   public.admins.
-4. Preencher src/js/config.js com a URL e a chave publicavel.
-5. Rodar node scripts/testar-rls.mjs com as variaveis do .env.example.
-6. Entrar em /admin e trocar uma oferta de teste.
+SUPABASE (projeto de teste, ja ligado)
+- URL: https://wgabosgypwmnffbvrdjw.supabase.co
+- Regiao: us-west-2, pooler aws-1-us-west-2.pooler.supabase.com:5432
+  (a conexao direta db.<ref>.supabase.co e so IPv6 e nao funciona desta VPS)
+- schema.sql aplicado: 3 ofertas, 4 policies em public, 3 em storage.objects,
+  bucket ofertas e RLS ligada.
+- Testado com a chave publicavel: leitura devolve 3 linhas, insert anonimo 401,
+  update anonimo nao altera linha, upload anonimo 403.
+- Chave do banco NAO fica no repositorio. Nunca commitar.
+
+FALTA FAZER
+1. Criar o usuario de acesso em Authentication > Users (auto confirm) e inserir
+   o UUID em public.admins.
+2. Rodar node scripts/testar-rls.mjs com as variaveis do .env.example.
+3. Entrar em /admin e trocar uma oferta de teste.
+4. Trocar a senha do banco, que foi compartilhada por chat.
 
 COMO VISUALIZAR
 Abra index.html no navegador, ou rode "python3 -m http.server 8080" na pasta

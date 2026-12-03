@@ -195,7 +195,7 @@ Site sem formulário, sem cookie e sem dado de usuário. As proteções existent
 
 | Pendência | Depende de |
 |---|---|
-| Projeto Supabase do painel | Douglas. Free permite 2 projetos ativos; pausar um libera vaga |
+| Usuário de acesso ao painel | Douglas e Sandro. Criado em Authentication e autorizado em `public.admins` |
 | Domínio definitivo | Cliente. Ao trocar, atualizar 7 pontos: `canonical`, `og:url`, `og:image`, `og:image:secure_url`, `twitter:image`, `robots.txt` e `sitemap.xml` |
 | Validade das ofertas | Cliente. As artes atuais não trazem data de validade |
 | Arte do sabonete Albany | Cliente. O selo da arte diz "fórmula sem glicerina" e o rodapé da arte diz "com glicerina" |
