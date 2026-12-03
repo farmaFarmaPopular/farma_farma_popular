@@ -141,6 +141,12 @@ inexistente.
 - Redefinição de senha é manual, feita pelo Douglas no dashboard do Supabase.
 - Se o Supabase cair, ofertas novas não aparecem até voltar; o site não quebra.
 
+## 14. Achados de implementação
+
+- **Prévia do card:** começou como iframe `srcdoc` e foi trocada por Shadow DOM. O iframe herdava o CSP do `/admin` e a Netlify injetava um script inline dentro dele, gerando erro de CSP no console. Shadow DOM também evita recarregar o CSS a cada tecla. Os tokens do site (`:root`) são reescritos para `:host` no momento de injetar, então a prévia usa o CSS real sem cópia.
+- **Erro de CSP no console do `/admin` é esperado e é da Netlify.** O HUD da plataforma (`hud?variant=public`) cria um iframe `id="nl-badge-frame"` com `srcdoc` e tenta rodar script inline; o CSP bloqueia. Consequência: o selo do HUD não aparece no painel. Não liberar `unsafe-inline` para "resolver" isso.
+- **Cache do CSS:** `/src/*` tem `max-age=3600` na borda. Alteração de CSS só chega ao navegador de quem já visitou se o `?v=` no `index.html` subir junto.
+
 ## 13. Plano de implementação
 
 | Fase | Entrega | Depende do Supabase |

@@ -164,6 +164,8 @@ Configuração, em ordem, depois de criar o projeto:
 4. Rodar `node scripts/testar-rls.mjs` com as variáveis do `.env.example`.
 5. Abrir `/admin`, entrar e trocar uma oferta de teste.
 
+A prévia do card usa Shadow DOM com o próprio `style.css` do site, e não iframe. O CSP do painel bloqueia o selo que a Netlify injeta no HUD, então é normal ver um erro de CSP no console do `/admin`; não libere `unsafe-inline` por causa disso.
+
 Enquanto `config.js` estiver vazio, o painel abre em modo demonstração (grava no `localStorage`) e o site usa os cards do HTML.
 
 ## Pesos e limites de imagem
