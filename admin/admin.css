@@ -291,3 +291,35 @@ textarea { resize: vertical; }
   .dlg-corpo { grid-template-columns: 1fr; }
   .dlg { max-height: calc(100vh - 20px); }
 }
+/* ---------- enquadramento da foto ---------- */
+
+.foco {
+  display: flex;
+  gap: 6px;
+  background: var(--papel);
+  border: 1px solid var(--linha);
+  border-radius: 999px;
+  padding: 4px;
+}
+
+.foco-opcao {
+  flex: 1;
+  font: inherit;
+  font-size: 12px;
+  font-weight: 700;
+  padding: 8px 10px;
+  border: 0;
+  border-radius: 999px;
+  background: transparent;
+  color: var(--suave);
+  cursor: pointer;
+  transition: background .15s, color .15s;
+}
+
+.foco-opcao:hover { color: var(--tinta); }
+
+.foco-opcao[aria-checked="true"] {
+  background: var(--branco);
+  color: var(--vermelho);
+  box-shadow: 0 1px 3px #0000001a;
+}

@@ -10,8 +10,7 @@
   var BUCKET = cfg.BUCKET || "ofertas";
   var BASE = (cfg.SUPABASE_URL || "").replace(/\/+$/, "");
 
-  var RATIO_CARD = 364 / 290;      // proporção da caixa do card no site
-  var LARGURA_SAIDA = 1100;        // largura final da imagem
+  var LADO_MAX = 1400;             // maior lado da imagem enviada, em px
   var PESO_MAX = 15 * 1024 * 1024; // 15 MB antes de processar
   var TIPOS_OK = ["image/jpeg", "image/png", "image/webp"];
   var DEMO_KEY = "farma-ofertas-demo";
@@ -21,6 +20,7 @@
   var ofertas = [];
   var editando = null;      // linha em edição (objeto atual)
   var novaFoto = null;      // Blob webp pronto para subir
+  var focoAtual = 50;       // 25 = topo, 50 = centro, 75 = base
   var fotoRemovida = false;
   var ociosoTimer = null;
 
@@ -176,6 +176,19 @@
       });
   }
 
+  /* ---------------- enquadramento ---------------- */
+
+  function marcarFoco(valor) {
+    focoAtual = parseInt(valor, 10);
+    if (!focoAtual && focoAtual !== 0) focoAtual = 50;
+    var botoes = document.querySelectorAll(".foco-opcao");
+    for (var i = 0; i < botoes.length; i++) {
+      botoes[i].setAttribute("aria-checked",
+        String(parseInt(botoes[i].getAttribute("data-foco"), 10) === focoAtual));
+    }
+    if (editando) atualizarPrevia();
+  }
+
   /* ---------------- prévia ---------------- */
 
   var cssDoSite = null;   // texto do style.css do site, buscado uma vez
@@ -227,7 +240,7 @@
     var foto = novaFoto ? URL.createObjectURL(novaFoto) : urlDaFoto(editando);
 
     var img = foto
-      ? '<img src="' + esc(foto) + '" alt="">'
+      ? '<img src="' + esc(foto) + '" alt="" style="object-position:center ' + focoAtual + '%">'
       : '<div style="height:100%;display:grid;place-items:center;color:#9db4c0;font-size:12px">sem foto</div>';
 
     var alvo = montarSombra().getElementById("conteudo-previa");
@@ -257,7 +270,8 @@
           titulo: $("f-titulo").value,
           preco: $("f-preco").value,
           descricao: $("f-descricao").value,
-          alt: $("f-alt").value
+          alt: $("f-alt").value,
+          foco: focoAtual
         }));
       } catch (e) { /* sessionStorage cheio ou bloqueado: seguir sem rascunho */ }
     }, 400);
@@ -281,6 +295,7 @@
     $("f-preco").value = paraCampoPreco(o.preco_cent);
     $("f-descricao").value = o.descricao || "";
     $("f-alt").value = o.imagem_alt || "";
+    marcarFoco(o.imagem_foco == null ? 50 : o.imagem_foco);
 
     var foto = urlDaFoto(o);
     $("foto-atual").hidden = !foto;
@@ -296,6 +311,7 @@
       $("f-preco").value = guardado.preco;
       $("f-descricao").value = guardado.descricao;
       $("f-alt").value = guardado.alt;
+      if (guardado.foco) marcarFoco(guardado.foco);
       definirStatus("Rascunho não salvo recuperado.");
     }
 
@@ -339,6 +355,7 @@
       .then(function (blob) {
         novaFoto = blob;
         fotoRemovida = false;
+        marcarFoco(focoAtual);
         var url = URL.createObjectURL(blob);
         $("foto-atual").src = url;
         $("foto-atual").hidden = false;
@@ -361,18 +378,13 @@
         var larguraOrig = img.naturalWidth;
         var alturaOrig = img.naturalHeight;
 
-        // recorte central na proporção do card
-        var larguraCorte = larguraOrig;
-        var alturaCorte = Math.round(larguraOrig / RATIO_CARD);
-        if (alturaCorte > alturaOrig) {
-          alturaCorte = alturaOrig;
-          larguraCorte = Math.round(alturaOrig * RATIO_CARD);
-        }
-        var x = Math.round((larguraOrig - larguraCorte) / 2);
-        var y = Math.round((alturaOrig - alturaCorte) / 2);
-
-        var larguraSaida = Math.min(LARGURA_SAIDA, larguraCorte);
-        var alturaSaida = Math.round(larguraSaida / RATIO_CARD);
+        // guarda a foto inteira: só reduz o maior lado. O enquadramento no
+        // card é decisão de exibição (imagem_foco), então nenhuma parte da
+        // arte é descartada aqui.
+        var maior = Math.max(larguraOrig, alturaOrig);
+        var escala = maior > LADO_MAX ? LADO_MAX / maior : 1;
+        var larguraSaida = Math.round(larguraOrig * escala);
+        var alturaSaida = Math.round(alturaOrig * escala);
 
         var canvas = document.createElement("canvas");
         canvas.width = larguraSaida;
@@ -380,7 +392,7 @@
 
         var ctx = canvas.getContext("2d");
         ctx.imageSmoothingQuality = "high";
-        ctx.drawImage(img, x, y, larguraCorte, alturaCorte, 0, 0, larguraSaida, alturaSaida);
+        ctx.drawImage(img, 0, 0, larguraSaida, alturaSaida);
 
         canvas.toBlob(function (blob) {
           URL.revokeObjectURL(url);
@@ -415,7 +427,8 @@
       titulo: titulo,
       preco_cent: cent,
       descricao: descricao,
-      imagem_alt: $("f-alt").value.trim() || null
+      imagem_alt: $("f-alt").value.trim() || null,
+      imagem_foco: focoAtual
     };
   }
 
@@ -439,6 +452,7 @@
     o.preco_cent = dados.preco_cent;
     o.descricao = dados.descricao;
     o.imagem_alt = dados.imagem_alt;
+    o.imagem_foco = dados.imagem_foco;
     if (novaFoto) {
       var leitor = new FileReader();
       leitor.onload = function () { o.imagem_path = leitor.result; finalizarDemo(); };
@@ -711,6 +725,15 @@
         salvarRascunho();
       });
     });
+
+    // enquadramento
+    var opcoesFoco = document.querySelectorAll(".foco-opcao");
+    for (var f = 0; f < opcoesFoco.length; f++) {
+      opcoesFoco[f].addEventListener("click", function () {
+        marcarFoco(this.getAttribute("data-foco"));
+        salvarRascunho();
+      });
+    }
 
     // foto
     $("btn-escolher").addEventListener("click", function () { $("f-foto").click(); });

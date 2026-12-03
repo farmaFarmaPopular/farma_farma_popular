@@ -93,13 +93,21 @@
               <img id="foto-atual" alt="" hidden>
               <div class="area-foto-texto">
                 <b>Arraste uma foto ou clique para escolher</b>
-                <small>JPG, PNG ou WebP, até 15 MB. A imagem é cortada no formato do card e comprimida antes de subir.</small>
+                <small>JPG, PNG ou WebP, até 15 MB. A foto é reduzida e comprimida antes de subir, sem perder nenhuma parte.</small>
                 <button type="button" class="btn btn-fantasma" id="btn-escolher">Escolher foto</button>
               </div>
               <input id="f-foto" type="file" accept="image/jpeg,image/png,image/webp" hidden>
             </div>
             <p id="foto-erro" class="erro" role="alert" hidden></p>
             <button type="button" class="btn btn-texto" id="btn-remover-foto" hidden>Remover esta foto</button>
+
+            <label>Enquadramento no card</label>
+            <div class="foco" role="radiogroup" aria-label="Enquadramento da foto no card">
+              <button type="button" class="foco-opcao" data-foco="25" role="radio" aria-checked="false">Topo</button>
+              <button type="button" class="foco-opcao" data-foco="50" role="radio" aria-checked="true">Centro</button>
+              <button type="button" class="foco-opcao" data-foco="75" role="radio" aria-checked="false">Base</button>
+            </div>
+            <span class="ajuda">Escolha qual parte da foto aparece no card. O restante é preservado no arquivo.</span>
           </div>
 
           <aside class="previa">

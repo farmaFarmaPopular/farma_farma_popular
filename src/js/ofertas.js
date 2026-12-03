@@ -8,7 +8,7 @@
   var base = cfg.SUPABASE_URL.replace(/\/+$/, "");
   var tabela = cfg.TABELA || "ofertas";
   var bucket = cfg.BUCKET || "ofertas";
-  var campos = "slot,titulo,preco_cent,descricao,imagem_path,imagem_alt,ativo";
+  var campos = "slot,titulo,preco_cent,descricao,imagem_path,imagem_alt,imagem_foco,ativo";
   var url = base + "/rest/v1/" + tabela + "?select=" + campos + "&order=slot.asc";
 
   var moeda = new Intl.NumberFormat("pt-BR", { style: "currency", currency: "BRL" });
@@ -47,6 +47,10 @@
         img.removeAttribute("height");
         img.src = src;
         if (linha.imagem_alt) img.alt = linha.imagem_alt;
+        // enquadramento escolhido no painel (25 topo, 50 centro, 75 base)
+        if (typeof linha.imagem_foco === "number") {
+          img.style.objectPosition = "center " + linha.imagem_foco + "%";
+        }
       }
     }
   }

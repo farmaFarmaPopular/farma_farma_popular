@@ -19,10 +19,16 @@ create table if not exists public.ofertas (
   descricao      text not null check (length(descricao) between 10 and 220),
   imagem_path    text,
   imagem_alt     text,
+  imagem_foco    smallint not null default 50 check (imagem_foco between 0 and 100),
   ativo          boolean not null default true,
   atualizado_em  timestamptz not null default now(),
   atualizado_por uuid references auth.users(id)
 );
+
+-- Migração para projeto que já existia (idempotente)
+alter table public.ofertas
+  add column if not exists imagem_foco smallint not null default 50
+  check (imagem_foco between 0 and 100);
 
 -- ---------- CARIMBO DE AUTORIA ----------
 -- O cliente não escolhe quem editou nem quando: o trigger força.
