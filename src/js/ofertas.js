@@ -26,8 +26,6 @@
       card.hidden = true;
       return;
     }
-    card.hidden = false;
-
     texto(card.querySelector("h3"), linha.titulo);
     texto(card.querySelector(".offer-desc"), linha.descricao);
 
@@ -62,7 +60,18 @@
     })
     .then(function (linhas) {
       if (!Array.isArray(linhas)) return;
+
       linhas.forEach(aplicar);
+
+      // A RLS não devolve oferta oculta: para o visitante, a linha nem existe.
+      // Então escondemos o card do HTML cuja posição não veio na resposta.
+      if (!linhas.length) return;
+      var presentes = {};
+      linhas.forEach(function (l) { presentes[l.slot] = true; });
+
+      document.querySelectorAll(".offer-card[data-slot]").forEach(function (card) {
+        if (!presentes[card.dataset.slot]) card.hidden = true;
+      });
     })
     .catch(function (erro) {
       // Silencioso de propósito: o HTML já está correto. Só registra para depurar.
