@@ -103,6 +103,18 @@ create policy "admin sobe foto de oferta"
     and exists (select 1 from public.admins a where a.user_id = auth.uid())
   );
 
+-- Listar é pré-requisito de apagar: a Storage API consulta o objeto antes
+-- de removê-lo. Sem esta policy, o delete do admin volta "Access denied"
+-- e a foto antiga fica órfã no bucket para sempre.
+drop policy if exists "admin lista fotos de oferta" on storage.objects;
+create policy "admin lista fotos de oferta"
+  on storage.objects for select
+  to authenticated
+  using (
+    bucket_id = 'ofertas'
+    and exists (select 1 from public.admins a where a.user_id = auth.uid())
+  );
+
 drop policy if exists "admin troca foto de oferta" on storage.objects;
 create policy "admin troca foto de oferta"
   on storage.objects for update
