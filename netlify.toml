@@ -37,6 +37,17 @@
   [headers.values]
     Cache-Control = "public, max-age=3600"
 
+# ---------- Configuração do Supabase ----------
+# Único arquivo que muda de conteúdo sem mudar de código. Sem esta regra ele
+# herdaria o cache de 1 hora de /src/* e a chave nova só valeria uma hora
+# depois de editada. Com no-store, editar o config.js no GitHub e commitar
+# já tem efeito no próximo carregamento da página.
+
+[[headers]]
+  for = "/src/js/config.js"
+  [headers.values]
+    Cache-Control = "no-store, must-revalidate"
+
 [[headers]]
   for = "/assets/*"
   [headers.values]
