@@ -6,7 +6,8 @@ SITE NO AR NO DOMÍNIO DEFINITIVO: https://farma48.com.br
 Ainda em construção no conteúdo: falta o dono revisar as ofertas.
 
 REPOSITÓRIO: https://github.com/farmaFarmaPopular/farma_farma_popular (publico)
-SITE NA NETLIFY: farma-farma-popular.netlify.app (conta do cliente)
+SITE NA NETLIFY: farma-farma-popular.netlify.app (conta do Douglas; o badge
+Powered by Netlify fica travado no plano Free da conta do cliente)
 
 ONDE ESTÁ CADA COISA
 - index.html: conteúdo, SEO e os links de WhatsApp
@@ -41,6 +42,8 @@ O QUE JÁ FOI AJUSTADO EM 02/12/2026
   CNAME mail repontado para o Titan (senão o e-mail seguia o apex).
 - Canonical, og, twitter, robots.txt e sitemap.xml agora apontam para
   https://farma48.com.br. Repositório transferido para a conta do cliente.
+- Hospedagem movida para a Netlify do Douglas em 03/12/2026, unica forma de tirar
+o badge "Powered by Netlify" sem plano pago.
 - Telefone fixo (48) 2132-1362 cadastrado: botão "Ligar" no header, ao lado do
   WhatsApp, abrindo o discador do celular, e link tel: no card de contato.
   No celular o botão do WhatsApp encurta para "WhatsApp" para caber em 320px.
