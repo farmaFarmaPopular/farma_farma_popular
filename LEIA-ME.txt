@@ -74,12 +74,22 @@ SUPABASE (projeto de teste, ja ligado)
   update anonimo nao altera linha, upload anonimo 403.
 - Chave do banco NAO fica no repositorio. Nunca commitar.
 
+USUARIOS DO PAINEL (criados e autorizados em public.admins)
+- dougllassillva27@gmail.com
+- sandro_ezequiel@hotmail.com
+Ambos entraram com senha temporaria e devem troca-la no botao "Trocar senha"
+do proprio painel.
+
+TESTADO DE PONTE A PONTE (03/12/2026)
+- Login pela tela, lista com as 3 posicoes, edicao, upload de foto, gravacao e
+  leitura no site publicado. scripts/testar-rls.mjs: 9 de 9 verificacoes.
+- Estado atual do banco: 3 ofertas do seed, nenhum objeto no bucket, 2 usuarios.
+
 FALTA FAZER
-1. Criar o usuario de acesso em Authentication > Users (auto confirm) e inserir
-   o UUID em public.admins.
-2. Rodar node scripts/testar-rls.mjs com as variaveis do .env.example.
-3. Entrar em /admin e trocar uma oferta de teste.
-4. Trocar a senha do banco, que foi compartilhada por chat.
+1. Trocar a senha temporaria dos dois usuarios pelo painel.
+2. Trocar a senha do banco no painel do Supabase (foi compartilhada por chat).
+3. Decidir as avaliacoes do Google (assunto aberto).
+4. Dominio definitivo e revisao das ofertas com o dono.
 
 COMO VISUALIZAR
 Abra index.html no navegador, ou rode "python3 -m http.server 8080" na pasta
