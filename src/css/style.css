@@ -15,3 +15,14 @@
 @media(max-width:420px){.header .zap-full{display:none}.header .zap-short{display:inline}}
 @media(max-width:380px){.button-light{margin-left:0;width:100%;justify-content:center}}
 .contact-card .contact-phone+h3{margin-top:7px}
+
+/* Cards de oferta no celular: mostra a arte inteira em vez de cortar.
+   As artes atuais são pôsteres em retrato (9:16) com texto e preço dentro,
+   e a caixa de 230px cortava 60% da altura. Com a altura natural, a arte
+   aparece completa. Fotos novas enviadas pelo painel já saem 1,26:1 e
+   ficam naturalmente baixinhas. */
+@media(max-width:700px){
+  .offer-image{height:auto}
+  .offer-image picture{height:auto}
+  .offer-image img{height:auto;object-fit:contain;object-position:center}
+}
