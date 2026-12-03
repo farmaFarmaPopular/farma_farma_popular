@@ -100,3 +100,13 @@
   for = "/supabase/*"
   [headers.values]
     X-Robots-Tag = "noindex, nofollow"
+
+# ---------- Domínio canônico ----------
+# O endereço .netlify.app serve o mesmo conteúdo do domínio próprio. Sem
+# redirect, o Google vê duas cópias e divide o sinal entre elas.
+
+[[redirects]]
+  from = "https://farma-farma-popular.netlify.app/*"
+  to = "https://farma48.com.br/:splat"
+  status = 301
+  force = true

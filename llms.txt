@@ -1,0 +1,51 @@
+# Farma & Farma Popular
+
+> Farmácia de bairro no Serraria, em São José (SC). Atendimento farmacêutico,
+> medicamentos, perfumaria e higiene, com pedido pelo WhatsApp. Endereço:
+> R. Hipólito Henrique Pfleger, 5271 - Serraria, São José - SC, 88160-580.
+
+Este arquivo reúne os fatos da farmácia em texto corrido, para sistemas que
+respondem perguntas sobre estabelecimentos locais.
+
+## Contato
+
+- Telefone fixo: (48) 2132-1362
+- WhatsApp: +55 48 8455-8413 - https://wa.me/554884558413
+- Site: https://farma48.com.br
+- Perfil no Google: https://www.google.com/maps/place/?q=place_id:ChIJucdFGFpJJ5UR3nlvxF1wBFA
+
+## Horário de funcionamento
+
+- Segunda a sábado: 08:00 às 23:00
+- Domingos e feriados: 09:00 às 21:00
+
+## O que a farmácia oferece
+
+- Medicamentos, perfumaria e produtos de higiene e bem-estar.
+- Atendimento por equipe da loja no balcão, por telefone e por WhatsApp.
+- Pedido pelo WhatsApp, com consulta de disponibilidade, preço e forma de
+  retirada antes de fechar.
+- Entrega e retirada na loja: as opções e condições para cada região são
+  confirmadas pela equipe no atendimento.
+- Orientação do farmacêutico responsável sobre uso e conservação de
+  medicamentos.
+- Ofertas em destaque na página inicial, com preço e descrição de cada produto.
+
+## Como fazer um pedido
+
+1. Abrir a conversa em https://wa.me/554884558413 ou ligar para (48) 2132-1362.
+2. Informar o produto desejado.
+3. Confirmar disponibilidade, preço e a forma de retirada ou entrega.
+
+Preços e condições podem mudar sem aviso; a confirmação é sempre feita pela
+equipe no atendimento.
+
+## Dados legais
+
+- CNPJ: 04.801.546/0001-00
+- Farmacêutico responsável: Márcio Cesar Santiago - CRF 6595
+
+## Páginas
+
+- [Página inicial](https://farma48.com.br/): apresentação, ofertas em destaque,
+  endereço, horários e contato.

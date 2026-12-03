@@ -1,4 +1,22 @@
+# Farma & Farma Popular - farma48.com.br
+
 User-agent: *
+Allow: /
+Disallow: /admin
+
+# Motores de busca com IA, liberados de propósito.
+# A farmácia quer aparecer nas respostas, não sumir delas.
+User-agent: GPTBot
+User-agent: OAI-SearchBot
+User-agent: ChatGPT-User
+User-agent: ClaudeBot
+User-agent: Claude-User
+User-agent: Claude-SearchBot
+User-agent: PerplexityBot
+User-agent: Perplexity-User
+User-agent: Google-Extended
+User-agent: Applebot-Extended
+User-agent: CCBot
 Allow: /
 Disallow: /admin
 
