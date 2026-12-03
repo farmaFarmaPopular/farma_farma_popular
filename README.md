@@ -53,14 +53,29 @@ farma_site/
 ├── README.md                   este arquivo
 ├── LEIA-ME.txt                 resumo operacional e pendências do cliente
 ├── DEPLOY-NETLIFY.md           passo a passo de publicação e atualização
+├── .env.example                modelo das variáveis usadas pelos testes
 ├── robots.txt                  indexação liberada e caminho do sitemap
 ├── sitemap.xml                 uma única URL
 ├── favicon.ico                 ícone 16/32/48 para navegador
 ├── apple-touch-icon.png        ícone 180x180 para iOS
 ├── .gitignore                  lixo de sistema operacional e editor
+├── admin/                      painel de edição das ofertas (noindex)
+│   ├── index.html              login, lista e diálogo de edição
+│   ├── admin.css               visual do painel
+│   ├── admin.js                login, upload, canvas, gravação e prévia
+│   └── vendor/supabase.js      supabase-js vendorizado (sem CDN)
+├── supabase/
+│   └── schema.sql              tabelas, RLS, bucket e conteúdo inicial
+├── scripts/
+│   └── testar-rls.mjs          prova que anon não escreve e admin escreve
+├── docs/
+│   └── PR.md                   design, log de decisões e plano
 ├── src/
 │   ├── css/style.css           todo o estilo, minificado
-│   └── js/script.js            ano do rodapé e fallback dos links de WhatsApp
+│   └── js/
+│       ├── config.js           URL e chave publicável do Supabase
+│       ├── ofertas.js          busca as ofertas e substitui o que mudou
+│       └── script.js           ano do rodapé e fallback dos links de WhatsApp
 └── assets/
     └── img/
         ├── logo.webp           logo do cabeçalho e do rodapé (800x247)
@@ -127,6 +142,30 @@ Fluxo recomendado, com deploy automático a cada `push`:
 
 Fluxo manual, arrastando a pasta em `https://app.netlify.com/drop`, funciona, mas mantém o site fora do controle do repositório. O passo a passo completo dos dois caminhos está em `DEPLOY-NETLIFY.md`.
 
+## Painel de ofertas (/admin)
+
+Três pessoas editam os cards de oferta por uma interface web: título, preço, descrição, foto e visibilidade. O conteúdo vive no Supabase; o site lê em runtime e mantém os cards do HTML como fallback.
+
+| Peça | Arquivo | Papel |
+|---|---|---|
+| Painel | `admin/index.html`, `admin/admin.js` | login, edição, corte e compressão da foto no navegador, prévia com o CSS real do site |
+| Configuração | `src/js/config.js` | URL e chave publicável do Supabase. Vazio desliga tudo e ativa o modo demonstração |
+| Leitura pública | `src/js/ofertas.js` | busca as ofertas e substitui apenas o que mudou no HTML |
+| Banco | `supabase/schema.sql` | tabelas, RLS, trigger de autoria, bucket e seed |
+| Prova de acesso | `scripts/testar-rls.mjs` | anon não escreve, anon não lê oculto, admin grava |
+
+O painel não é protegido por URL escondida: qualquer arquivo publicado é baixável. A proteção é o Supabase Auth mais RLS, e a política de escrita exige que o usuário exista em `public.admins`, não apenas que esteja autenticado. O cadastro público fica desligado no Auth.
+
+Configuração, em ordem, depois de criar o projeto:
+
+1. Rodar `supabase/schema.sql` no SQL Editor do projeto.
+2. Authentication, criar os usuários (sem convite por e-mail) e inserir o UUID de cada um em `public.admins`.
+3. Preencher `src/js/config.js` com a URL e a chave publicável.
+4. Rodar `node scripts/testar-rls.mjs` com as variáveis do `.env.example`.
+5. Abrir `/admin`, entrar e trocar uma oferta de teste.
+
+Enquanto `config.js` estiver vazio, o painel abre em modo demonstração (grava no `localStorage`) e o site usa os cards do HTML.
+
 ## Pesos e limites de imagem
 
 Os cards de oferta têm caixa fixa de 364x290 pixels no desktop (três colunas dentro de 1132px) e 350x230 no mobile, com `object-fit: cover`. Arte em retrato 9:16 perde 55% da altura nessa caixa, porque a imagem é escalada até preencher a largura e sobra muito acima e abaixo. O tamanho recomendado para novas artes é 1100x870 pixels (proporção 1,26:1), que encaixa quase exato, em WebP e JPEG.
@@ -154,6 +193,7 @@ Site sem formulário, sem cookie e sem dado de usuário. As proteções existent
 
 | Pendência | Depende de |
 |---|---|
+| Projeto Supabase do painel | Douglas. Free permite 2 projetos ativos; pausar um libera vaga |
 | Domínio definitivo | Cliente. Ao trocar, atualizar 7 pontos: `canonical`, `og:url`, `og:image`, `og:image:secure_url`, `twitter:image`, `robots.txt` e `sitemap.xml` |
 | Validade das ofertas | Cliente. As artes atuais não trazem data de validade |
 | Arte do sabonete Albany | Cliente. O selo da arte diz "fórmula sem glicerina" e o rodapé da arte diz "com glicerina" |

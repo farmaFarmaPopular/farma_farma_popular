@@ -54,6 +54,25 @@ O QUE JÁ FOI AJUSTADO EM 02/12/2026
 - Promo 3 corrigida no HTML: 1024x1536 (era declarada como 900x1600).
 - Repositório git criado e documentação alinhada com o estado real.
 
+PAINEL DE OFERTAS (/admin)
+- Login por e-mail e senha no Supabase Auth. Quem entra precisa estar na
+  tabela public.admins. Cadastro publico fica desligado.
+- Edita titulo, preco, descricao, foto e visibilidade das 3 posicoes.
+- A foto e cortada no formato do card e comprimida para WebP no navegador,
+  antes de subir (~150 KB em vez de 4 MB de celular).
+- O site le as ofertas em runtime e mantem os cards do HTML como reserva.
+- Enquanto src/js/config.js estiver vazio, o painel roda em modo demonstracao
+  (grava no localStorage) e nao salva no servidor.
+
+FALTA FAZER (depende do Supabase, conta do Douglas)
+1. Liberar vaga: projeto Free permite 2 ativos, e projeto pausado nao conta.
+2. Criar o projeto e rodar supabase/schema.sql no SQL Editor.
+3. Criar os usuarios em Authentication > Users e inserir o UUID em
+   public.admins.
+4. Preencher src/js/config.js com a URL e a chave publicavel.
+5. Rodar node scripts/testar-rls.mjs com as variaveis do .env.example.
+6. Entrar em /admin e trocar uma oferta de teste.
+
 COMO VISUALIZAR
 Abra index.html no navegador, ou rode "python3 -m http.server 8080" na pasta
 para ver com os mesmos caminhos que a Netlify usa.

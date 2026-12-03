@@ -13,3 +13,6 @@ node_modules/
 
 # Pacotes prontos para arrastar no Netlify Drop
 *.zip
+
+# Variáveis locais (use .env.example como modelo)
+.env

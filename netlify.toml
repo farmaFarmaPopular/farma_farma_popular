@@ -64,3 +64,28 @@
     X-Content-Type-Options = "nosniff"
     X-Frame-Options = "SAMEORIGIN"
     Referrer-Policy = "strict-origin-when-cross-origin"
+
+# ---------- Painel /admin ----------
+# Página de login e edição: nada de cache, nada de indexação, e uma CSP
+# restritiva para reduzir o risco de XSS (que é o que roubaria a sessão).
+# O CSP vale só para /admin/*; o site público continua sem CSP.
+
+[[headers]]
+  for = "/admin/*"
+  [headers.values]
+    Cache-Control = "no-store"
+    X-Robots-Tag = "noindex, nofollow"
+    Content-Security-Policy = "default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https://*.supabase.co; connect-src 'self' https://*.supabase.co; frame-src 'self'; object-src 'none'; base-uri 'none'; form-action 'self'; frame-ancestors 'self'"
+
+[[headers]]
+  for = "/admin"
+  [headers.values]
+    Cache-Control = "no-store"
+    X-Robots-Tag = "noindex, nofollow"
+
+# Arquivos de configuração e SQL não precisam ser servidos ao público,
+# mas não contêm segredo (a chave do Supabase é publicável por design).
+[[headers]]
+  for = "/supabase/*"
+  [headers.values]
+    X-Robots-Tag = "noindex, nofollow"

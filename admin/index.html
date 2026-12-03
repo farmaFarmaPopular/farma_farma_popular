@@ -1,0 +1,126 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="theme-color" content="#c62828">
+  <title>Painel de ofertas | Farma &amp; Farma</title>
+  <link rel="icon" href="/favicon.ico" sizes="32x32">
+  <link rel="stylesheet" href="admin.css">
+</head>
+<body>
+  <header class="topbar">
+    <a class="marca" href="/" title="Ver o site">
+      <img src="/assets/img/logo.webp" alt="" width="800" height="247">
+      <span>Painel de ofertas</span>
+    </a>
+    <div class="topbar-acoes">
+      <button type="button" id="btn-backup" class="btn btn-fantasma" hidden>Baixar backup</button>
+      <button type="button" id="btn-sair" class="btn btn-fantasma" hidden>Sair</button>
+    </div>
+  </header>
+
+  <p id="aviso-demo" class="aviso" hidden>
+    <b>Modo demonstração.</b> O Supabase ainda não está configurado, então nada é
+    salvo de verdade: as alterações ficam só neste navegador. Preencha
+    <code>src/js/config.js</code> para ativar a gravação.
+  </p>
+
+  <main class="conteudo">
+    <!-- ---------- LOGIN ---------- -->
+    <section id="view-login" class="login">
+      <h1>Entrar</h1>
+      <p class="sub">Acesso restrito à equipe da farmácia.</p>
+      <form id="form-login" novalidate>
+        <label for="login-email">E-mail</label>
+        <input id="login-email" name="email" type="email" autocomplete="username" required>
+
+        <label for="login-senha">Senha</label>
+        <input id="login-senha" name="senha" type="password" autocomplete="current-password" required>
+
+        <p id="login-erro" class="erro" role="alert" hidden></p>
+        <button type="submit" class="btn btn-primario" id="btn-entrar">Entrar</button>
+      </form>
+      <p class="dica">Esqueceu a senha? Peça ao responsável técnico do site para redefinir.</p>
+    </section>
+
+    <!-- ---------- LISTA ---------- -->
+    <section id="view-lista" hidden>
+      <div class="cabecalho-lista">
+        <div>
+          <h1>Ofertas em destaque</h1>
+          <p class="sub">Três posições fixas. O que mudar aqui aparece no site em segundos.</p>
+        </div>
+        <p id="status-conexao" class="status-conexao" aria-live="polite"></p>
+      </div>
+
+      <div id="lista-ofertas" class="grade"></div>
+
+      <p class="dica-rodape">
+        Card oculto deixa de aparecer no site, mas o conteúdo é preservado para reativar depois.
+      </p>
+    </section>
+
+    <!-- ---------- EDIÇÃO ---------- -->
+    <dialog id="dlg-editar" class="dlg">
+      <form id="form-oferta" novalidate>
+        <header class="dlg-topo">
+          <h2 id="dlg-titulo">Editar oferta</h2>
+          <button type="button" class="btn btn-icone" id="btn-fechar" aria-label="Fechar">✕</button>
+        </header>
+
+        <div class="dlg-corpo">
+          <div class="campos">
+            <label for="f-titulo">Título</label>
+            <input id="f-titulo" type="text" maxlength="60" required>
+            <span class="contador"><b id="c-titulo">0</b>/60</span>
+
+            <label for="f-preco">Preço</label>
+            <input id="f-preco" type="text" inputmode="decimal" placeholder="49,90" required>
+            <span class="ajuda">Aceita 49,90 ou R$ 49,90</span>
+
+            <label for="f-descricao">Descrição</label>
+            <textarea id="f-descricao" rows="4" maxlength="220" required></textarea>
+            <span class="contador"><b id="c-descricao">0</b>/220</span>
+
+            <label for="f-alt">Descrição da foto (acessibilidade)</label>
+            <input id="f-alt" type="text" maxlength="120" placeholder="Ex.: Melatonina Fini 60 unidades">
+
+            <label>Foto do produto</label>
+            <div id="area-foto" class="area-foto">
+              <img id="foto-atual" alt="" hidden>
+              <div class="area-foto-texto">
+                <b>Arraste uma foto ou clique para escolher</b>
+                <small>JPG, PNG ou WebP, até 15 MB. A imagem é cortada no formato do card e comprimida antes de subir.</small>
+                <button type="button" class="btn btn-fantasma" id="btn-escolher">Escolher foto</button>
+              </div>
+              <input id="f-foto" type="file" accept="image/jpeg,image/png,image/webp" hidden>
+            </div>
+            <p id="foto-erro" class="erro" role="alert" hidden></p>
+            <button type="button" class="btn btn-texto" id="btn-remover-foto" hidden>Remover esta foto</button>
+          </div>
+
+          <aside class="previa">
+            <h3>Como vai aparecer no site</h3>
+            <iframe id="previa-frame" title="Pré-visualização do card" scrolling="no"></iframe>
+            <p class="dica">A prévia usa o mesmo CSS e a mesma caixa do card real (364x290).</p>
+          </aside>
+        </div>
+
+        <footer class="dlg-rodape">
+          <p id="salvar-status" class="status" aria-live="polite"></p>
+          <div class="botoes">
+            <button type="button" class="btn btn-fantasma" id="btn-cancelar">Cancelar</button>
+            <button type="submit" class="btn btn-primario" id="btn-salvar">Salvar oferta</button>
+          </div>
+        </footer>
+      </form>
+    </dialog>
+  </main>
+
+  <script src="vendor/supabase.js"></script>
+  <script src="/src/js/config.js?v=1"></script>
+  <script src="admin.js"></script>
+</body>
+</html>
